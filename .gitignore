@@ -1,0 +1,22 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+.env/
+
+# Flask session
+flask_session/
+
+# Database
+*.db
+
+# VS Code
+.vscode/
+
+# System files
+.DS_Store
+Thumbs.db

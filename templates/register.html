@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Register
+{% endblock %}
+
+{% block main %}
+    <form action="{{ url_for('register') }}" method="post">
+        <div class="container-geral">
+            <div class="shadow p-3 mb-5 bg-white rounded" id="register">
+                <h1>Register</h1>
+                <p>Enter your details below.</p>
+        </div>
+        <div class="form-container">
+            <div class="mb-3">
+                <input autocomplete="off" autofocus class="form-control" name="username" placeholder="Username" type="text">
+            </div>
+            <div class="mb-3">
+                <input class="form-control" name="password" placeholder="Password" type="password">
+            </div>
+            <div class="mb-3">
+                <input class="form-control" name="confirmation" placeholder="Password Again" type="password">
+            </div>
+            <button class="myButton" type="submit">Register</button>
+        </div>
+    </form>
+{% endblock %}

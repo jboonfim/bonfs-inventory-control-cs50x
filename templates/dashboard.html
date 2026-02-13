@@ -1,0 +1,72 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Dashboard
+{% endblock %}
+
+{% block main %}
+    <div class="container-geral">
+        <div class="shadow p-3 mb-5 bg-white rounded" id="dashboard">
+            <h1>Dashboard</h1>
+            <p>Inventory Control - BONFS</p>
+        </div>
+        
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Total Products</h5>
+                        <h2 class="card-text">{{ total_products }}</h2>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Outputs Today</h5>
+                        <h2 class="card-text">{{ total_outputs_today }}</h2>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Stock Value</h5>
+                        <h2 class="card-text">$ {{ "%.2f"|format(valor_estoque) }}</h2>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Stock Cost</h5>
+                        <h2 class="card-text">$ {{ "%.2f"|format(custo_estoque) }}</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="shadow p-3 mb-5 bg-white rounded" id="recent_outputs">
+            <h2>Recent Outputs</h2>
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th scope="col">Product Name</th>
+                        <th scope="col">Quantity</th>
+                        <th scope="col">Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for output in ultimos %}
+                    <tr>
+                        <td>{{ output.name }}</td>
+                        <td>{{ output.quantidade }}</td>
+                        <td>{{ output.created_at }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+    </div>
+{% endblock %}

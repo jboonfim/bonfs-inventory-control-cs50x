@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Products
+{% endblock %}
+
+{% block main %}
+    <div class="container-geral">
+        <div class="shadow p-3 mb-5 bg-white rounded" id="lista_produtos">
+            <h1>Product List</h1>
+            <p>Below is the list of registered products.</p>
+        </div>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th scope="col">Barcode</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Cost</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Stock</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for produto in produtos %}
+                <tr>
+                    <th scope="row">{{ produto.barcode }}</th>
+                    <td>{{ produto.name }}</td>
+                    <td>{{ produto.description }}</td>
+                    <td>$ {{ produto.custo }}</td>
+                    <td>$ {{ produto.price }}</td>
+                    <td>{{ produto.estoque }}</td>
+                    <form action="{{ url_for('delete_product', product_id=produto.id) }}" method="post">
+                        <td><button class="btn btn-danger" type="submit">Delete</button></td>
+                    </form>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

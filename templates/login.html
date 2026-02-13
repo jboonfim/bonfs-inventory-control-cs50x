@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Log In
+{% endblock %}
+
+{% block main %}
+    <form action="/login" method="post">
+        <div class="container-geral">
+            <div class="shadow p-3 mb-5 bg-white rounded" id="login">
+                <h1>Log In</h1>
+                <p>Enter your details below.</p>
+            </div>
+            <div class="form-container">
+                <p>
+                    <input type="text" autofocus autocomplete="off" class="form-control" id="username" name="username" required placeholder="Username">
+                </p>
+                <p>
+                    <input type="password" autocomplete="off" class="form-control" id="password" name="password" required placeholder="Password">
+                </p>
+                <button class="myButton" type="submit">Log In</button>
+            </div>
+        </div>
+        <div>
+            <img src="{{ url_for('static', filename='images/logo_image.png') }}" alt="Login Image" class="login-image">
+        </div>
+    </form>
+{% endblock %}
+

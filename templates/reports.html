@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Reports
+{% endblock %}
+
+{% block main %}
+    <div class="container-geral">
+        <div class="shadow p-3 mb-5 bg-white rounded" id="reports">
+            <h1>Reports</h1>
+            <p>Log of product outputs</p>
+        </div>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th scope="col">Product</th>
+                <th scope="col">Actions</th>
+                <th scope="col">Timestamp</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for saida in saidas %}
+            <tr>
+                <td>{{ saida.name }}</td>
+                <td>{{ saida.quantidade }}</td>
+                <td>{{ saida.created_at }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>    
+    </table>
+    </div>
+{% endblock %}

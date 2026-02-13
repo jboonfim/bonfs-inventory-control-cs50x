@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Outputs Registration
+{% endblock %}
+
+{% block main %}
+    <div class="container-geral">
+        <div class="shadow p-3 mb-5 bg-white rounded" id="registrar_saidas">
+            <h1>Outputs Registration</h1>
+            <p>Below is the list of registered products.</p>
+        </div>
+        <form action="{{ url_for('registrar_saidas') }}" method="post"> <!-- Form to register product outputs -->
+            <div class="mb-3">
+                <label for="product_name" class="form-label">Product Name:</label>
+                <input type="text" class="form-control" id="product_name" name="product_name" placeholder="Product Name" autocomplete="off">
+                <div id="suggestions" class="list-group" style="position: absolute; z-index: 1000;"></div>
+            </div>
+            <div class="mb-3">
+                <label for="output_quantity" class="form-label">Output Quantity:</label>
+                <input type="number" class="form-control" id="output_quantity" name="output_quantity" placeholder="0">
+            </div>
+            <button class="myButton" type="submit">Register Output</button>
+        </form>
+
+        <script> // Script for autocomplete functionality
+            document.getElementById('product_name').addEventListener('input',  function() {
+                var input = this.value.toLowerCase();
+                var suggestions = document.getElementById('suggestions');
+                suggestions.innerHTML = '';
+                if (input.length === 0) {
+                    return;
+                }
+                {% for produto in produtos %}
+                    var productName = "{{ produto.name }}".toLowerCase();
+                    if (productName.includes(input)) {
+                        var div = document.createElement('div');
+                        div.classList.add('list-group-item', 'list-group-item-action');
+                        div.textContent = "{{ produto.name }}";
+                        div.addEventListener('click', function() {
+                            document.getElementById('product_name').value = this.textContent;
+                            suggestions.innerHTML = '';
+                        });
+                        suggestions.appendChild(div);
+                    }
+                {% endfor %}
+            });
+        </script>
+    </div>
+{% endblock %}
