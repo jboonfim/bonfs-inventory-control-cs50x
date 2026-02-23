@@ -233,3 +233,6 @@ def delete_product(product_id):
             return redirect("/products")
         
     return render_template("products.html")
+    
+if __name__ == "__main__":
+    app.run(debug=True)
